@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Social App</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:#f0f2f5;">
+
+<!-- Top bar -->
+<div style="background:#1877f2; color:white; padding:15px;">
+    <h2>My Social App</h2>
+</div>
+
+<!-- Create post -->
+<div style="background:white; margin:10px; padding:10px;">
+    <input id="postInput" type="text" placeholder="What's on your mind?" style="width:100%; padding:10px;">
+    <br><br>
+    <button onclick="addPost()">Post</button>
+</div>
+
+<!-- Posts container -->
+<div id="posts"></div>
+
+<script>
+function addPost() {
+    let input = document.getElementById("postInput");
+    let text = input.value;
+
+    if (text === "") {
+        alert("Write something first!");
+        return;
+    }
+
+    let post = document.createElement("div");
+    post.style.background = "white";
+    post.style.margin = "10px";
+    post.style.padding = "10px";
+
+    post.innerHTML = "<b>You:</b> " + text;
+
+    document.getElementById("posts").prepend(post);
+
+    input.value = "";
+}
+</script>
+
+<script>
+
+// Load saved posts when page opens
+window.onload = function() {
+    let savedPosts = JSON.parse(localStorage.getItem("posts")) || [];
+    savedPosts.forEach(text => createPost(text));
+};
+
+function addPost() {
+    let input = document.getElementById("postInput");
+    let text = input.value;
+
+    if (text === "") {
+        alert("Write something first!");
+        return;
+    }
+
+    // Save to localStorage
+    let savedPosts = JSON.parse(localStorage.getItem("posts")) || [];
+    savedPosts.unshift(text);
+    localStorage.setItem("posts", JSON.stringify(savedPosts));
+
+    createPost(text);
+    input.value = "";
+}
+
+function createPost(text) {
+    let post = document.createElement("div");
+    post.style.background = "white";
+    post.style.margin = "10px";
+    post.style.padding = "10px";
+
+    post.innerHTML = "<b>You:</b> " + text;
+
+let username = localStorage.getItem("username") || "User";
+post.innerHTML = "<b>" + username + ":</b> " + text;
